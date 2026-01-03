@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login / Register - Ayushman Mitra</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Demo Mode Banner -->
+    <div class="demo-banner">
+        ⚠️ DEMO MODE – Not Real Data | Educational Purpose Only
+    </div>
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>🏥 Ayushman Mitra</h1>
+                    <p class="tagline">Your Healthcare Companion</p>
+                </div>
+                <nav class="main-nav">
+                    <button class="nav-btn" onclick="location.href='index.html'">Home</button>
+                    <button class="nav-btn" onclick="location.href='hospitals.html'">Find Hospitals</button>
+                    <button class="nav-btn" onclick="location.href='about.html'">About Scheme</button>
+                </nav>
+                <div class="language-selector">
+                    <select id="languageSelect" onchange="changeLanguage()">
+                        <option value="en">English</option>
+                        <option value="hi">हिंदी</option>
+                        <option value="mr">मराठी</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Login Container -->
+    <div class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <h1>Login / Register</h1>
+                <p>Secure 3-step verification process</p>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-bar">
+                <div class="progress-step active" id="step1">
+                    <div class="step-circle">1</div>
+                    <span>Mobile</span>
+                </div>
+                <div class="progress-line"></div>
+                <div class="progress-step" id="step2">
+                    <div class="step-circle">2</div>
+                    <span>Email</span>
+                </div>
+                <div class="progress-line"></div>
+                <div class="progress-step" id="step3">
+                    <div class="step-circle">3</div>
+                    <span>Aadhaar</span>
+                </div>
+            </div>
+
+            <!-- Demo Notice -->
+            <div class="demo-notice">
+                <strong>Demo Mode:</strong> Use these OTPs to login:
+                <ul style="margin-top: 10px; padding-left: 20px;">
+                    <li>Mobile OTP: <span class="demo-highlight">123456</span></li>
+                    <li>Email OTP: <span class="demo-highlight">654321</span></li>
+                    <li>Aadhaar OTP: <span class="demo-highlight">111111</span></li>
+                </ul>
+            </div>
+
+            <!-- Step 1: Mobile Verification -->
+            <div class="login-step" id="loginStep1">
+                <h2>Step 1: Mobile Verification</h2>
+                <p class="step-description">Enter your 10-digit mobile number. We'll send an OTP to verify.</p>
+                
+                <div class="form-group">
+                    <label for="mobileNumber">Mobile Number *</label>
+                    <input type="tel" id="mobileNumber" placeholder="9876543210" maxlength="10" pattern="[0-9]{10}">
+                    <span class="input-note">Enter 10-digit mobile number</span>
+                </div>
+
+                <div class="otp-section" id="mobileOTPSection" style="display: none;">
+                    <div class="form-group">
+                        <label for="mobileOTP">Enter OTP *</label>
+                        <input type="text" id="mobileOTP" placeholder="123456" maxlength="6" pattern="[0-9]{6}">
+                        <span class="input-note">Demo OTP: <span class="demo-highlight">123456</span></span>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary btn-block" onclick="handleMobileStep()">
+                    <span id="mobileBtnText">Send OTP</span>
+                </button>
+            </div>
+
+            <!-- Step 2: Email Verification -->
+            <div class="login-step hidden" id="loginStep2">
+                <h2>Step 2: Email Verification</h2>
+                <p class="step-description">Enter your email address. We'll send an OTP to verify.</p>
+                
+                <div class="form-group">
+                    <label for="emailAddress">Email Address *</label>
+                    <input type="email" id="emailAddress" placeholder="your.email@example.com">
+                    <span class="input-note">Enter a valid email address</span>
+                </div>
+
+                <div class="otp-section" id="emailOTPSection" style="display: none;">
+                    <div class="form-group">
+                        <label for="emailOTP">Enter OTP *</label>
+                        <input type="text" id="emailOTP" placeholder="654321" maxlength="6" pattern="[0-9]{6}">
+                        <span class="input-note">Demo OTP: <span class="demo-highlight">654321</span></span>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 10px;">
+                    <button class="btn btn-secondary" onclick="showLoginStep(1)" style="flex: 1;">Back</button>
+                    <button class="btn btn-primary" onclick="handleEmailStep()" style="flex: 1;">
+                        <span id="emailBtnText">Send OTP</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 3: Aadhaar Verification -->
+            <div class="login-step hidden" id="loginStep3">
+                <h2>Step 3: Aadhaar Verification</h2>
+                <p class="step-description">Enter your 12-digit Aadhaar number. We'll send an OTP to verify.</p>
+                
+                <div class="form-group">
+                    <label for="aadhaarNumber">Aadhaar Number *</label>
+                    <input type="text" id="aadhaarNumber" placeholder="1234 5678 9012" maxlength="12" pattern="[0-9]{12}">
+                    <span class="input-note">Enter 12-digit Aadhaar number (Demo: Any 12 digits)</span>
+                </div>
+
+                <div class="otp-section" id="aadhaarOTPSection" style="display: none;">
+                    <div class="form-group">
+                        <label for="aadhaarOTP">Enter OTP *</label>
+                        <input type="text" id="aadhaarOTP" placeholder="111111" maxlength="6" pattern="[0-9]{6}">
+                        <span class="input-note">Demo OTP: <span class="demo-highlight">111111</span></span>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 10px;">
+                    <button class="btn btn-secondary" onclick="showLoginStep(2)" style="flex: 1;">Back</button>
+                    <button class="btn btn-primary" onclick="handleAadhaarStep()" style="flex: 1;">
+                        <span id="aadhaarBtnText">Send OTP</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Success Message -->
+            <div class="login-step hidden" id="loginSuccess">
+                <div class="success-message">
+                    <div class="success-icon">✅</div>
+                    <h2>Login Successful!</h2>
+                    <p>Redirecting to your dashboard...</p>
+                </div>
+            </div>
+
+            <div class="login-footer">
+                <p>🔒 Your data is secure and encrypted</p>
+                <p>Need help? <a href="faq.html">View FAQs</a> or <button class="btn-text" onclick="showHelp()">Contact Support</button></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Help Button -->
+    <button class="floating-help-btn" onclick="showHelp()">
+        ❓ Need Help?
+    </button>
+
+    <script src="app.js"></script>
+    <script>
+        // Enhanced login handlers
+        let mobileOTPSent = false;
+        let emailOTPSent = false;
+        let aadhaarOTPSent = false;
+
+        function handleMobileStep() {
+            const mobile = document.getElementById('mobileNumber').value;
+            const otpSection = document.getElementById('mobileOTPSection');
+            const btnText = document.getElementById('mobileBtnText');
+            
+            if (!mobileOTPSent) {
+                if (!mobile || mobile.length !== 10) {
+                    showToast('Please enter a valid 10-digit mobile number', 'error');
+                    return;
+                }
+                // Simulate sending OTP
+                otpSection.style.display = 'block';
+                btnText.textContent = 'Verify OTP';
+                mobileOTPSent = true;
+                showToast('OTP sent to your mobile! (Demo: 123456)', 'success');
+            } else {
+                verifyMobile();
+            }
+        }
+
+        function handleEmailStep() {
+            const email = document.getElementById('emailAddress').value;
+            const otpSection = document.getElementById('emailOTPSection');
+            const btnText = document.getElementById('emailBtnText');
+            
+            if (!emailOTPSent) {
+                if (!email || !email.includes('@')) {
+                    showToast('Please enter a valid email address', 'error');
+                    return;
+                }
+                // Simulate sending OTP
+                otpSection.style.display = 'block';
+                btnText.textContent = 'Verify OTP';
+                emailOTPSent = true;
+                showToast('OTP sent to your email! (Demo: 654321)', 'success');
+            } else {
+                verifyEmail();
+            }
+        }
+
+        function handleAadhaarStep() {
+            const aadhaar = document.getElementById('aadhaarNumber').value;
+            const otpSection = document.getElementById('aadhaarOTPSection');
+            const btnText = document.getElementById('aadhaarBtnText');
+            
+            if (!aadhaarOTPSent) {
+                if (!aadhaar || aadhaar.length !== 12) {
+                    showToast('Please enter a valid 12-digit Aadhaar number', 'error');
+                    return;
+                }
+                // Simulate sending OTP
+                otpSection.style.display = 'block';
+                btnText.textContent = 'Verify OTP';
+                aadhaarOTPSent = true;
+                showToast('OTP sent to your registered mobile! (Demo: 111111)', 'success');
+            } else {
+                verifyAadhaar();
+            }
+        }
+
+        // Override showLoginStep to reset OTP sent flags
+        const originalShowLoginStep = window.showLoginStep;
+        window.showLoginStep = function(step) {
+            originalShowLoginStep(step);
+            if (step === 1) {
+                mobileOTPSent = false;
+                document.getElementById('mobileOTPSection').style.display = 'none';
+                document.getElementById('mobileBtnText').textContent = 'Send OTP';
+            } else if (step === 2) {
+                emailOTPSent = false;
+                document.getElementById('emailOTPSection').style.display = 'none';
+                document.getElementById('emailBtnText').textContent = 'Send OTP';
+            } else if (step === 3) {
+                aadhaarOTPSent = false;
+                document.getElementById('aadhaarOTPSection').style.display = 'none';
+                document.getElementById('aadhaarBtnText').textContent = 'Send OTP';
+            }
+        };
+    </script>
+</body>
+</html>
+

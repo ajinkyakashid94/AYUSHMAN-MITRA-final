@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply for Ayushman Card - Ayushman Mitra</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Demo Mode Banner -->
+    <div class="demo-banner">
+        ⚠️ DEMO MODE – Not Real Data | Educational Purpose Only
+    </div>
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>🏥 Ayushman Mitra</h1>
+                    <p class="tagline">Your Healthcare Companion</p>
+                </div>
+                <nav class="main-nav">
+                    <button class="nav-btn" onclick="location.href='index.html'">Home</button>
+                    <button class="nav-btn" onclick="location.href='hospitals.html'">Find Hospitals</button>
+                    <button class="nav-btn" onclick="location.href='about.html'">About Scheme</button>
+                </nav>
+                <div class="language-selector">
+                    <select id="languageSelect" onchange="changeLanguage()">
+                        <option value="en">English</option>
+                        <option value="hi">हिंदी</option>
+                        <option value="mr">मराठी</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Apply Options Container -->
+    <div class="container" style="padding: 60px 20px;">
+        <div class="apply-header">
+            <h1 class="section-title">Apply for Ayushman Card</h1>
+            <p class="text-center" style="font-size: 18px; margin-bottom: 40px;">
+                Choose the method that works best for you. All options are free and secure.
+            </p>
+        </div>
+
+        <!-- Three Application Options -->
+        <div class="apply-options-grid">
+            <!-- Option 1: Apply Online -->
+            <div class="apply-option-card">
+                <div class="option-icon">📱</div>
+                <h2>Apply Online</h2>
+                <p class="option-description">
+                    Complete the application form yourself with our step-by-step guided process.
+                </p>
+                <div class="option-features">
+                    <p>✅ Simple form with help text</p>
+                    <p>✅ Instant validation</p>
+                    <p>✅ Save and continue later</p>
+                    <p>✅ Track application status</p>
+                </div>
+                <div class="option-time">
+                    <strong>Time:</strong> 15-20 minutes
+                </div>
+                <button class="btn btn-primary btn-large btn-block" onclick="location.href='apply-online.html'">
+                    Start Online Application
+                </button>
+            </div>
+
+            <!-- Option 2: We Apply for You -->
+            <div class="apply-option-card featured">
+                <div class="featured-badge">Recommended</div>
+                <div class="option-icon">👨‍💼</div>
+                <h2>We Apply for You</h2>
+                <p class="option-description">
+                    Our agent will help you complete the application over phone or video call.
+                </p>
+                <div class="option-features">
+                    <p>✅ Agent guides you step-by-step</p>
+                    <p>✅ Help with document upload</p>
+                    <p>✅ Answer all your questions</p>
+                    <p>✅ Higher approval chances</p>
+                </div>
+                <div class="option-time">
+                    <strong>Time:</strong> 30-45 minutes (with agent)
+                </div>
+                <button class="btn btn-primary btn-large btn-block" onclick="requestAgentApplication()">
+                    Request Agent Help
+                </button>
+            </div>
+
+            <!-- Option 3: Offline Help at Home -->
+            <div class="apply-option-card">
+                <div class="option-icon">🏠</div>
+                <h2>Offline Help at Home</h2>
+                <p class="option-description">
+                    Request a volunteer to visit your home and help you apply offline.
+                </p>
+                <div class="option-features">
+                    <p>✅ Volunteer visits your home</p>
+                    <p>✅ Help with physical documents</p>
+                    <p>✅ Perfect for seniors</p>
+                    <p>✅ No internet needed</p>
+                </div>
+                <div class="option-time">
+                    <strong>Time:</strong> 1-2 days (volunteer visit)
+                </div>
+                <button class="btn btn-primary btn-large btn-block" onclick="requestVolunteerVisit()">
+                    Request Home Visit
+                </button>
+            </div>
+        </div>
+
+        <!-- What Happens Next -->
+        <div class="next-steps-box">
+            <h2>What Happens Next?</h2>
+            <div class="steps-timeline">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Submit Application</h3>
+                        <p>Complete the form with your details and documents</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Verification</h3>
+                        <p>Your application is verified by authorities (7-15 days)</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Card Generation</h3>
+                        <p>Once approved, your Ayushman card is generated</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Start Using</h3>
+                        <p>Use your card at any empaneled hospital for cashless treatment</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Help Section -->
+        <div class="help-section">
+            <h2>Need Help Choosing?</h2>
+            <div class="help-options">
+                <button class="btn btn-secondary btn-large" onclick="showHelp()">
+                    ❓ View FAQs
+                </button>
+                <button class="btn btn-secondary btn-large" onclick="showAgentSupport()">
+                    📞 Talk to Agent
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Help Button -->
+    <button class="floating-help-btn" onclick="showHelp()">
+        ❓ Need Help?
+    </button>
+
+    <script src="app.js"></script>
+    <script>
+        function requestAgentApplication() {
+            showAgentSupport();
+            showToast('Agent will help you apply. They will contact you shortly!', 'success');
+        }
+
+        function requestVolunteerVisit() {
+            showVolunteerRequest();
+        }
+    </script>
+</body>
+</html>
+

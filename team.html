@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Team - Ayushman Mitra</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Demo Mode Banner -->
+    <div class="demo-banner">
+        ⚠️ DEMO MODE – Not Real Data | Educational Purpose Only
+    </div>
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>🏥 Ayushman Mitra</h1>
+                    <p class="tagline">Your Healthcare Companion</p>
+                </div>
+                <nav class="main-nav">
+                    <button class="nav-btn" onclick="location.href='index.html'">Home</button>
+                    <button class="nav-btn" onclick="location.href='hospitals.html'">Find Hospitals</button>
+                    <button class="nav-btn" onclick="location.href='about.html'">About Scheme</button>
+                    <button class="nav-btn login-btn" onclick="location.href='login.html'">Login</button>
+                </nav>
+                <div class="language-selector">
+                    <select id="languageSelect" onchange="changeLanguage()">
+                        <option value="en">English</option>
+                        <option value="hi">हिंदी</option>
+                        <option value="mr">मराठी</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Team Section -->
+    <div class="container" style="padding: 60px 20px;">
+        <h1 class="section-title">Our Team</h1>
+        <p class="text-center" style="font-size: 18px; margin-bottom: 50px;">
+            Meet the team behind Ayushman Mitra
+        </p>
+
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-avatar">👩‍💼</div>
+                <h2>Rajashri Kale</h2>
+                <p class="team-role">Team Leader</p>
+                <p class="team-description">
+                    Leading the vision and strategy for Ayushman Mitra. Ensures smooth coordination and project execution.
+                </p>
+            </div>
+
+            <div class="team-card">
+                <div class="team-avatar">👨‍💻</div>
+                <h2>Ajinkya Kashid</h2>
+                <p class="team-role">UI/UX & Prompt Engineering</p>
+                <p class="team-description">
+                    Designing intuitive user experiences and crafting effective prompts to make healthcare accessible to everyone.
+                </p>
+            </div>
+
+            <div class="team-card">
+                <div class="team-avatar">👩‍💻</div>
+                <h2>Sejal Thakare</h2>
+                <p class="team-role">Full Stack Python</p>
+                <p class="team-description">
+                    Building robust backend systems and APIs using Python to power the Ayushman Mitra platform.
+                </p>
+            </div>
+
+            <div class="team-card">
+                <div class="team-avatar">👩‍💻</div>
+                <h2>Rutuja Karande</h2>
+                <p class="team-role">Web & Java Full Stack</p>
+                <p class="team-description">
+                    Developing scalable web applications and backend services using Java and modern web technologies.
+                </p>
+            </div>
+        </div>
+
+        <div class="team-mission">
+            <h2>Our Mission</h2>
+            <p>
+                We are committed to making healthcare accessible to every Indian citizen. 
+                Ayushman Mitra bridges the gap between people and the Ayushman Bharat scheme, 
+                ensuring that no one is left behind when it comes to quality healthcare.
+            </p>
+        </div>
+    </div>
+
+    <!-- Floating Help Button -->
+    <button class="floating-help-btn" onclick="showHelp()">
+        ❓ Need Help?
+    </button>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About Scheme</a></li>
+                        <li><a href="hospitals.html">Find Hospitals</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="team.html">Our Team</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="feedback.html">Feedback</a></li>
+                        <li><a href="grievance.html">Report Issue</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                        <li><a href="disclaimer.html">Disclaimer</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>📞 Helpline: 14555 (Demo)</p>
+                    <p>📧 help@ayushmanmitra.in</p>
+                    <p>🕐 24/7 Support</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="medical-disclaimer">
+                    ⚕️ Medical Disclaimer: Final treatment decisions are taken by hospitals and authorities.
+                </p>
+                <p class="demo-disclaimer">
+                    ⚠️ This is a demo website created for educational and hackathon purposes only. 
+                    It is not an official government platform.
+                </p>
+                <p class="copyright">
+                    © 2025 Ayushman Mitra Demo | Created for Hackathon
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
+

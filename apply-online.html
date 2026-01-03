@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply Online - Ayushman Mitra</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Demo Mode Banner -->
+    <div class="demo-banner">
+        ⚠️ DEMO MODE – Not Real Data | Educational Purpose Only
+    </div>
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>🏥 Ayushman Mitra</h1>
+                    <p class="tagline">Your Healthcare Companion</p>
+                </div>
+                <nav class="main-nav">
+                    <button class="nav-btn" onclick="location.href='index.html'">Home</button>
+                    <button class="nav-btn" onclick="location.href='dashboard.html'">Dashboard</button>
+                </nav>
+                <div class="language-selector">
+                    <select id="languageSelect" onchange="changeLanguage()">
+                        <option value="en">English</option>
+                        <option value="hi">हिंदी</option>
+                        <option value="mr">मराठी</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Application Form -->
+    <div class="container" style="padding: 40px 20px;">
+        <div class="application-header">
+            <h1>Online Application Form</h1>
+            <p>Step-by-step guided process. You can save and continue later.</p>
+            
+            <!-- Progress Indicator -->
+            <div class="application-progress">
+                <div class="progress-step-small active">1. Personal Info</div>
+                <div class="progress-step-small">2. Family Details</div>
+                <div class="progress-step-small">3. Documents</div>
+                <div class="progress-step-small">4. Review & Submit</div>
+            </div>
+        </div>
+
+        <form class="application-form" onsubmit="submitApplication(event)">
+            <!-- Step 1: Personal Information -->
+            <div class="form-step active" id="step1">
+                <h2>Step 1: Personal Information</h2>
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="app_name">Full Name *</label>
+                        <input type="text" id="app_name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="app_gender">Gender *</label>
+                        <select id="app_gender" required>
+                            <option value="">Select</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="app_dob">Date of Birth *</label>
+                        <input type="date" id="app_dob" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="app_aadhaar">Aadhaar Number *</label>
+                        <input type="text" id="app_aadhaar" maxlength="12" pattern="[0-9]{12}" required>
+                        <span class="input-note">12-digit Aadhaar number</span>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="location.href='apply-options.html'">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="nextStep(2)">Next Step</button>
+                </div>
+            </div>
+
+            <!-- Step 2: Family Details -->
+            <div class="form-step hidden" id="step2">
+                <h2>Step 2: Family Details</h2>
+                <p>Add all family members who will be covered under this card.</p>
+                
+                <div id="familyFormList">
+                    <!-- Family members will be added here -->
+                </div>
+                
+                <button type="button" class="btn btn-secondary" onclick="addFamilyMemberForm()">
+                    ➕ Add Family Member
+                </button>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep(1)">Previous</button>
+                    <button type="button" class="btn btn-primary" onclick="nextStep(3)">Next Step</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Documents -->
+            <div class="form-step hidden" id="step3">
+                <h2>Step 3: Upload Documents</h2>
+                <p>Upload required documents. All documents are securely stored.</p>
+                
+                <div class="document-upload-section">
+                    <div class="document-item">
+                        <label>Aadhaar Card *</label>
+                        <input type="file" accept="image/*,.pdf">
+                        <span class="input-note">Upload scanned copy of Aadhaar</span>
+                    </div>
+                    <div class="document-item">
+                        <label>Income Proof</label>
+                        <input type="file" accept="image/*,.pdf">
+                        <span class="input-note">Optional - based on eligibility</span>
+                    </div>
+                    <div class="document-item">
+                        <label>Ration Card</label>
+                        <input type="file" accept="image/*,.pdf">
+                        <span class="input-note">Optional - if available</span>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep(2)">Previous</button>
+                    <button type="button" class="btn btn-primary" onclick="nextStep(4)">Next Step</button>
+                </div>
+            </div>
+
+            <!-- Step 4: Review & Submit -->
+            <div class="form-step hidden" id="step4">
+                <h2>Step 4: Review & Submit</h2>
+                <p>Please review all information before submitting.</p>
+                
+                <div class="review-section">
+                    <h3>Personal Information</h3>
+                    <p id="reviewPersonal">-</p>
+                    
+                    <h3>Family Members</h3>
+                    <p id="reviewFamily">-</p>
+                    
+                    <h3>Documents</h3>
+                    <p id="reviewDocuments">-</p>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep(3)">Previous</button>
+                    <button type="submit" class="btn btn-success btn-large">Submit Application</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Floating Help Button -->
+    <button class="floating-help-btn" onclick="showHelp()">
+        ❓ Need Help?
+    </button>
+
+    <script src="app.js"></script>
+    <script>
+        function nextStep(step) {
+            document.querySelectorAll('.form-step').forEach(s => s.classList.add('hidden'));
+            document.getElementById(`step${step}`).classList.remove('hidden');
+            updateProgress(step);
+        }
+
+        function prevStep(step) {
+            nextStep(step);
+        }
+
+        function updateProgress(currentStep) {
+            document.querySelectorAll('.progress-step-small').forEach((s, idx) => {
+                s.classList.remove('active', 'completed');
+                if (idx + 1 < currentStep) {
+                    s.classList.add('completed');
+                } else if (idx + 1 === currentStep) {
+                    s.classList.add('active');
+                }
+            });
+        }
+
+        function addFamilyMemberForm() {
+            const container = document.getElementById('familyFormList');
+            const memberDiv = document.createElement('div');
+            memberDiv.className = 'family-member-form';
+            memberDiv.innerHTML = `
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Name</label>
+                        <input type="text" placeholder="Family member name">
+                    </div>
+                    <div class="form-group">
+                        <label>Relation</label>
+                        <select>
+                            <option>Spouse</option>
+                            <option>Son</option>
+                            <option>Daughter</option>
+                            <option>Father</option>
+                            <option>Mother</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Age</label>
+                        <input type="number" placeholder="Age">
+                    </div>
+                </div>
+            `;
+            container.appendChild(memberDiv);
+        }
+
+        function submitApplication(event) {
+            event.preventDefault();
+            showToast('Application submitted successfully! (Demo)', 'success');
+            setTimeout(() => {
+                if (currentUser) {
+                    // Update profile card status
+                    let profile = JSON.parse(localStorage.getItem(`profile_${currentUser.id}`)) || {};
+                    profile.cardStatus = 'Applied';
+                    localStorage.setItem(`profile_${currentUser.id}`, JSON.stringify(profile));
+                    window.location.href = 'dashboard.html';
+                } else {
+                    window.location.href = 'index.html';
+                }
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Hospitals - Ayushman Mitra</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Demo Mode Banner -->
+    <div class="demo-banner">
+        ⚠️ DEMO MODE – Not Real Data | Educational Purpose Only
+    </div>
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>🏥 Ayushman Mitra</h1>
+                    <p class="tagline">Your Healthcare Companion</p>
+                </div>
+                <nav class="main-nav">
+                    <button class="nav-btn" onclick="location.href='index.html'">Home</button>
+                    <button class="nav-btn" onclick="location.href='dashboard.html'">Dashboard</button>
+                    <button class="nav-btn" onclick="location.href='dashboard.html#profile'">Profile</button>
+                    <button class="nav-btn login-btn" onclick="location.href='login.html'">Login</button>
+                </nav>
+                <div class="language-selector">
+                    <select id="languageSelect" onchange="changeLanguage()">
+                        <option value="en">English</option>
+                        <option value="hi">हिंदी</option>
+                        <option value="mr">मराठी</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hospitals Page -->
+    <div class="container" style="padding: 40px 20px;">
+        <h1 class="section-title">Find Hospitals</h1>
+        <p class="text-center" style="margin-bottom: 30px;">Search from 6,700+ empaneled hospitals across India</p>
+
+        <!-- Search and Filters -->
+        <div class="hospitals-filters">
+            <div class="search-box">
+                <input type="text" id="hospitalSearch" placeholder="Search by hospital name or city..." onkeyup="searchHospitals()">
+                <button class="btn btn-primary" onclick="searchHospitals()">🔍 Search</button>
+            </div>
+
+            <div class="filters-grid">
+                <div class="form-group">
+                    <label for="filterState">State</label>
+                    <select id="filterState" onchange="updateCities(); searchHospitals();">
+                        <option value="">All States</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="filterCity">City</label>
+                    <select id="filterCity" onchange="searchHospitals();">
+                        <option value="">All Cities</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="filterRating">Minimum Rating</label>
+                    <select id="filterRating" onchange="searchHospitals();">
+                        <option value="0">Any Rating</option>
+                        <option value="3">3.0+</option>
+                        <option value="3.5">3.5+</option>
+                        <option value="4">4.0+</option>
+                        <option value="4.5">4.5+</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="sortBy">Sort By</label>
+                    <select id="sortBy" onchange="searchHospitals();">
+                        <option value="rating">Rating (High to Low)</option>
+                        <option value="distance">Distance (Near to Far)</option>
+                        <option value="name">Name (A to Z)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="filter-checkboxes">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="filterCashless" onchange="searchHospitals();">
+                    Cashless Only
+                </label>
+                <label class="checkbox-label">
+                    <input type="checkbox" id="filterVerified" onchange="searchHospitals();">
+                    Verified Hospitals Only
+                </label>
+            </div>
+
+            <div class="hospital-count" id="hospitalCount">Found 0 hospitals</div>
+        </div>
+
+        <!-- Emergency Mode Toggle -->
+        <div class="emergency-mode">
+            <button class="btn btn-danger btn-large" onclick="toggleEmergencyMode()">
+                🚨 Emergency Mode
+            </button>
+        </div>
+
+        <!-- Hospitals Container -->
+        <div id="hospitalsContainer" class="hospitals-container">
+            <!-- Hospitals will be loaded here -->
+        </div>
+    </div>
+
+    <!-- Floating Help Button -->
+    <button class="floating-help-btn" onclick="showHelp()">
+        ❓ Need Help?
+    </button>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Block access if profile not complete
+            if (currentUser && typeof isProfileComplete === 'function' && !isProfileComplete()) {
+                showToast('Please complete your profile first.', 'error');
+                window.location.href = 'dashboard.html#profile';
+                return;
+            }
+
+            // Load states for filter
+            const stateSelect = document.getElementById('filterState');
+            if (stateSelect && statesData.length > 0) {
+                statesData.forEach(state => {
+                    const option = document.createElement('option');
+                    option.value = state;
+                    option.textContent = state;
+                    stateSelect.appendChild(option);
+                });
+            }
+            
+            // Load hospitals from localStorage or generate
+            if (localStorage.getItem('hospitalsData')) {
+                hospitalsData = JSON.parse(localStorage.getItem('hospitalsData'));
+            } else {
+                loadHospitalsData();
+            }
+            
+            // Initial search
+            searchHospitals();
+        });
+
+        function toggleEmergencyMode() {
+            alert('Emergency Mode: Showing nearest hospitals with emergency services. Call Agent for immediate help!');
+            // Filter for emergency hospitals
+            const emergencyHospitals = hospitalsData.filter(h => parseFloat(h.rating) >= 4.0 && h.cashless);
+            displayHospitals(emergencyHospitals);
+            updateHospitalCount(emergencyHospitals.length);
+        }
+    </script>
+</body>
+</html>
+

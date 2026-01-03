@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Ayushman Mitra</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Demo Mode Banner -->
+    <div class="demo-banner">
+        ⚠️ DEMO MODE – Not Real Data | Educational Purpose Only
+    </div>
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>🏥 Ayushman Mitra</h1>
+                    <p class="tagline">Your Healthcare Companion</p>
+                </div>
+                <nav class="main-nav">
+                    <button class="nav-btn" onclick="location.href='index.html'">Home</button>
+                    <button class="nav-btn" onclick="openProfileSection()">Profile</button>
+                    <button class="nav-btn" onclick="openHospitalFinderFromHeader()">Find Hospitals</button>
+                    <button class="nav-btn" onclick="logout()">Logout</button>
+                </nav>
+                <div class="language-selector">
+                    <select id="languageSelect" onchange="changeLanguage()">
+                        <option value="en">English</option>
+                        <option value="hi">हिंदी</option>
+                        <option value="mr">मराठी</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Dashboard Container -->
+    <div class="container" style="padding: 40px 20px;">
+        <!-- Dashboard / Profile Toggle Header -->
+        <div class="dashboard-header-row">
+            <div>
+                <h1 id="dashboardTitle">Welcome Back!</h1>
+                <p id="dashboardSubtitle" style="margin-bottom: 10px;">Here's your healthcare dashboard</p>
+                <p id="profileLockMessage" class="profile-lock-message" style="display: none;"></p>
+            </div>
+            <div class="dashboard-view-toggle">
+                <button id="dashboardHomeTab" class="tab-btn active" type="button">🏠 Dashboard</button>
+                <button id="dashboardProfileTab" class="tab-btn" type="button">👤 Profile (Start Here)</button>
+            </div>
+        </div>
+
+        <!-- MAIN DASHBOARD SECTION (hidden until profile complete) -->
+        <div id="dashboardMainSection">
+        <!-- Onboarding Hints -->
+        <div id="onboardingTips" class="onboarding-tips" style="display: none;">
+            <span id="onboardingText">1️⃣ Complete Profile · 2️⃣ Find Hospital · 3️⃣ Use Need Help</span>
+            <button type="button" class="onboarding-close" onclick="dismissOnboardingTips()">✖</button>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="dashboard-stats">
+            <button class="stat-card-dashboard stat-card-clickable" type="button" onclick="openProfileSection()">
+                <div class="stat-icon">🪪</div>
+                <h3 id="cardStatusDash">Not Applied</h3>
+                <p>Card Status</p>
+                <span id="profileStatusBadge" class="status-pill status-pill-warning">Profile: Incomplete</span>
+            </button>
+            <button class="stat-card-dashboard stat-card-clickable" type="button" onclick="openHospitalFinderFromDashboard()">
+                <div class="stat-icon">🏥</div>
+                <h3 id="selectedHospitalDash">-</h3>
+                <p>Selected Hospital</p>
+            </button>
+            <button class="stat-card-dashboard stat-card-clickable" type="button" onclick="showAgentSupport()">
+                <div class="stat-icon">👨‍💼</div>
+                <h3 id="agentStatusDash">-</h3>
+                <p>Agent Support</p>
+                <span id="helpStatusBadge" class="status-pill status-pill-info">Help: Online</span>
+            </button>
+            <div class="stat-card-dashboard">
+                <div class="stat-icon">🔔</div>
+                <h3 id="notificationsCountDash">0</h3>
+                <p>Notifications</p>
+                <span id="lastActionBadge" class="status-pill status-pill-muted">No recent actions</span>
+            </div>
+        </div>
+
+        <!-- Ayushman Readiness -->
+        <div class="readiness-section">
+            <div class="readiness-card">
+                <div class="readiness-main">
+                    <div>
+                        <h2 id="readinessTitle">Ayushman Readiness Score</h2>
+                        <p id="readinessText" class="readiness-text">You are 0% ready to use Ayushman benefits.</p>
+                    </div>
+                    <div class="readiness-score-circle">
+                        <span id="readinessScoreValue">0%</span>
+                    </div>
+                </div>
+                <p id="readinessHint" class="input-note">Don’t worry, we’ll help you step by step.</p>
+                <p id="lastProfileUpdate" class="input-note">Last profile update: --</p>
+                <p id="lastHelpUsed" class="input-note">Last help used: --</p>
+            </div>
+        </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <h2>Quick Actions</h2>
+                <div class="actions-grid">
+                    <button class="action-card" onclick="location.href='apply-options.html'">
+                        <div class="action-icon">📝</div>
+                        <h3>Apply for Card</h3>
+                        <p>Start your application</p>
+                    </button>
+                    <button class="action-card" onclick="openHospitalFinderFromDashboard()">
+                        <div class="action-icon">🏥</div>
+                        <h3>Find Hospitals</h3>
+                        <p>Search nearby hospitals</p>
+                    </button>
+                    <button class="action-card" onclick="openProfileSection()">
+                        <div class="action-icon">👤</div>
+                        <h3>My Profile</h3>
+                        <p>View and update profile</p>
+                    </button>
+                    <button class="action-card" onclick="showAgentSupport()">
+                        <div class="action-icon">👨‍💼</div>
+                        <h3>Call Agent</h3>
+                        <p>Get help from agent</p>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Case Timeline (Past Visits) -->
+            <div class="case-timeline-section">
+                <h2>Application Timeline / Past Visits</h2>
+                <div id="caseTimeline" class="timeline-container">
+                    <!-- Timeline will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Recent Notifications -->
+            <div class="recent-notifications">
+                <h2>Recent Notifications</h2>
+                <div id="recentNotificationsList" class="notifications-list">
+                    <p>No recent notifications</p>
+                </div>
+            </div>
+
+            <!-- Hospital Feedback (if hospital visited) -->
+            <div class="feedback-section" id="feedbackSection" style="display: none;">
+                <h2>Hospital Visit Feedback</h2>
+                <p>Please share your experience to help others</p>
+                <button class="btn btn-primary" onclick="showHospitalFeedback()">
+                    Submit Feedback
+                </button>
+            </div>
+        </div>
+
+        <!-- PROFILE SECTION (Start Here) -->
+        <div id="profileSection" class="profile-wrapper" style="display: none;">
+            <div class="profile-header">
+                <h2>
+                    👤 <span id="profileTitleText">Profile</span>
+                    <span class="start-here-badge">Start Here</span>
+                </h2>
+                <p id="profileSubtitleText">Please complete your profile to unlock Hospital Finder, Past Visits and Card Status.</p>
+            </div>
+
+            <!-- Offline + Last Updated -->
+            <div id="profileStatusRow" class="profile-status-row">
+                <div id="offlineBanner" class="offline-banner" style="display: none;">
+                    <span id="offlineBannerText">You are offline. Data will be saved locally.</span>
+                </div>
+                <div class="last-updated">
+                    <span id="lastUpdatedLabel">Last updated:</span>
+                    <span id="lastUpdatedValue">--</span>
+                </div>
+            </div>
+
+            <!-- Completion Indicator -->
+            <div class="profile-completeness">
+                <div class="profile-completeness-header">
+                    <span id="profileCompletionLabel">Profile Completion</span>
+                    <span id="profileCompletionValue">0%</span>
+                </div>
+                <div class="completeness-bar">
+                    <div id="profileCompletionBar" class="completeness-fill" style="width: 0%;"></div>
+                </div>
+                <p class="completion-breakup" id="profileCompletionBreakup">Personal: 0% · Family: 0%</p>
+            </div>
+
+            <!-- View / Edit Actions -->
+            <div class="profile-actions-row">
+                <button id="editProfileBtn" class="btn btn-primary btn-icon" type="button">✏️ Edit Profile</button>
+                <button id="cancelEditProfileBtn" class="btn btn-secondary btn-icon" type="button" style="display: none;">✖ Cancel</button>
+            </div>
+
+            <form id="profileForm">
+                <!-- PERSONAL INFORMATION -->
+                <div class="profile-section">
+                    <h3 id="personalInfoHeading">📋 Personal Information</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="profile_fullName" id="labelFullName">Full Name</label>
+                            <input type="text" id="profile_fullName" maxlength="100" disabled>
+                        </div>
+                        <div class="form-group">
+                            <label for="profile_mobile" id="labelMobile">Mobile Number</label>
+                            <input type="tel" id="profile_mobile" maxlength="10" pattern="[0-9]{10}" disabled>
+                            <span class="input-note" id="hintMobile">Enter 10-digit mobile number</span>
+                        </div>
+                        <div class="form-group">
+                            <label id="labelAadhaarLinked">Aadhaar Linked</label>
+                            <div class="toggle-group">
+                                <label class="toggle-option">
+                                    <input type="radio" name="profile_aadhaarLinked" value="yes" disabled>
+                                    <span id="labelAadhaarYes">Yes</span>
+                                </label>
+                                <label class="toggle-option">
+                                    <input type="radio" name="profile_aadhaarLinked" value="no" disabled>
+                                    <span id="labelAadhaarNo">No</span>
+                                </label>
+                            </div>
+                            <span class="input-note" id="hintAadhaar">We only store YES/NO, not your Aadhaar number.</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="profile_rationType" id="labelRationType">Ration Card Type</label>
+                            <select id="profile_rationType" disabled>
+                                <option value="">-- Select --</option>
+                                <option value="AAY">AAY</option>
+                                <option value="PHH">PHH</option>
+                                <option value="not_sure">Not Sure</option>
+                            </select>
+                            <span class="input-note" id="hintRation">Ration card type is written on your card.</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="profile_stateText" id="labelState">State</label>
+                            <input type="text" id="profile_stateText" maxlength="50" disabled>
+                        </div>
+                        <div class="form-group">
+                            <label for="profile_district" id="labelDistrict">District</label>
+                            <input type="text" id="profile_district" maxlength="50" disabled>
+                        </div>
+                        <div class="form-group">
+                            <label for="profile_village" id="labelVillage">Village / Town</label>
+                            <input type="text" id="profile_village" maxlength="80" disabled>
+                        </div>
+                        <div class="form-group">
+                            <label id="labelHeadOfFamily">Head of Family</label>
+                            <div class="toggle-group">
+                                <label class="toggle-option">
+                                    <input type="radio" name="profile_isHead" value="yes" disabled>
+                                    <span id="labelHoFYes">Yes</span>
+                                </label>
+                                <label class="toggle-option">
+                                    <input type="radio" name="profile_isHead" value="no" disabled>
+                                    <span id="labelHoFNo">No</span>
+                                </label>
+                            </div>
+                            <span class="input-note" id="hintHeadOfFamily">Head of family is the main ration card holder.</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="profile_existingDisease" id="labelExistingDisease">Existing Disease (Optional)</label>
+                            <textarea id="profile_existingDisease" rows="2" maxlength="200" disabled></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAMILY MEMBERS -->
+                <div class="profile-section">
+                    <div class="profile-section-header">
+                        <h3 id="familyInfoHeading">👨‍👩‍👧 Family Members</h3>
+                        <p id="familyInfoHint">Add all family members covered under the ration card.</p>
+                    </div>
+                    <div class="family-member-form" id="familyMemberForm" data-edit-index="-1">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="member_name" id="labelMemberName">Member Name</label>
+                                <input type="text" id="member_name" maxlength="100" disabled>
+                            </div>
+                            <div class="form-group">
+                                <label for="member_age" id="labelMemberAge">Age</label>
+                                <input type="number" id="member_age" min="0" max="120" disabled>
+                            </div>
+                            <div class="form-group">
+                                <label for="member_gender" id="labelMemberGender">Gender</label>
+                                <select id="member_gender" disabled>
+                                    <option value="">-- Select --</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="member_relation" id="labelMemberRelation">Relationship</label>
+                                <select id="member_relation" disabled>
+                                    <option value="">-- Select --</option>
+                                    <option value="father">Father</option>
+                                    <option value="mother">Mother</option>
+                                    <option value="spouse">Spouse</option>
+                                    <option value="child">Child</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label id="labelMemberAadhaar">Aadhaar Linked (Optional)</label>
+                                <div class="toggle-group">
+                                    <label class="toggle-option">
+                                        <input type="radio" name="member_aadhaarLinked" value="yes" disabled>
+                                        <span id="labelMemberAadhaarYes">Yes</span>
+                                    </label>
+                                    <label class="toggle-option">
+                                        <input type="radio" name="member_aadhaarLinked" value="no" disabled>
+                                        <span id="labelMemberAadhaarNo">No</span>
+                                    </label>
+                                    <label class="toggle-option">
+                                        <input type="radio" name="member_aadhaarLinked" value="unknown" disabled>
+                                        <span id="labelMemberAadhaarNotSure">Not Sure</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label id="labelMemberHead">Head of Family?</label>
+                                <div class="toggle-group">
+                                    <label class="toggle-option">
+                                        <input type="radio" name="member_isHead" value="yes" disabled>
+                                        <span id="labelMemberHeadYes">Mark as Head</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <button id="addOrUpdateMemberBtn" class="btn btn-primary btn-small" type="button" disabled>+ Add Member</button>
+                        <p class="input-note" id="familyMinRule">Minimum 1 family member is required.</p>
+                    </div>
+
+                    <div id="familyMembersList" class="family-members-list">
+                        <p id="noFamilyMembersText">No family members added yet.</p>
+                    </div>
+                </div>
+
+                <!-- CONSENT & SAVE -->
+                <div class="profile-section">
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="consentCheckbox" disabled>
+                            <span id="consentText">I confirm that the information provided is correct and I consent to storing it locally.</span>
+                        </label>
+                    </div>
+                    <button id="saveProfileBtn" class="btn btn-success btn-large" type="button" disabled>💾 Save Profile</button>
+                    <p class="input-note" id="consentHint">Save button will be enabled after you tick the consent box.</p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Floating Help Button -->
+    <button class="floating-help-btn" onclick="showHelp()">
+        ❓ Need Help?
+    </button>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!currentUser) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Load profile and dashboard data
+            loadUserProfile();
+            loadDashboardData();
+            displayCaseTimeline();
+        });
+
+        function loadDashboardData() {
+            // Load profile to get card status
+            const profile = JSON.parse(localStorage.getItem(`profile_${currentUser.id}`)) || {};
+            if (profile.cardStatus) {
+                document.getElementById('cardStatusDash').textContent = profile.cardStatus;
+            }
+
+            // Load selected hospital
+            const selectedHospital = JSON.parse(localStorage.getItem('selectedHospital'));
+            if (selectedHospital) {
+                document.getElementById('selectedHospitalDash').textContent = selectedHospital.name.substring(0, 20) + '...';
+            }
+
+            // Load notifications count
+            const notifications = JSON.parse(localStorage.getItem(`notifications_${currentUser.id}`)) || [];
+            document.getElementById('notificationsCountDash').textContent = notifications.length;
+        }
+    </script>
+</body>
+</html>
+
